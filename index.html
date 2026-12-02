@@ -23,6 +23,17 @@
         }
     </script>
     <style>
+        /* Animasi Splash Screen Hilang */
+        #splash-screen {
+            animation: fadeOut 0.5s ease 1.5s forwards;
+        }
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
         /* Logika Navigasi Tab Interaktif Berbasis CSS Radio Button */
         .tab-content {
             display: none;
@@ -63,6 +74,46 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-2 sm:p-4 font-sans antialiased selection:bg-sky-500 selection:text-white">
 
+    <!-- SPLASH SCREEN / LOGO MUNCUL DI AWAL -->
+    <div id="splash-screen" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center space-y-4">
+        <div class="w-24 h-24 bg-white rounded-2xl p-2 flex items-center justify-center shadow-2xl shadow-sky-500/30 animate-pulse">
+            <svg viewBox="0 0 500 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <path id="splashTopArc" d="M 60,250 A 190,190 0 1,1 440,250" />
+                    <path id="splashBottomArc" d="M 50,260 A 200,200 0 0,0 450,260" />
+                </defs>
+                <!-- Bingkai Perisai Luar (Biru) -->
+                <polygon points="250,15 485,80 440,330 250,485 15,330 15,80" fill="#0277bd" stroke="#fde047" stroke-width="12" stroke-linejoin="round"/>
+                <!-- Teks Melingkar Atas -->
+                <text font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="3">
+                    <textPath href="#splashTopArc" startOffset="50%" text-anchor="middle">TRI KARYA PEMBANGUNAN</textPath>
+                </text>
+                <!-- Teks Melingkar Bawah -->
+                <text font-family="Arial, sans-serif" font-size="36" font-weight="900" fill="#fde047" letter-spacing="4">
+                    <textPath href="#splashBottomArc" startOffset="50%" text-anchor="middle">BANJAR ASRI</textPath>
+                </text>
+                <!-- Perisai / Belah Ketupat Dalam (Kuning) -->
+                <polygon points="250,105 405,250 250,395 95,250" fill="#fde047" stroke="#0277bd" stroke-width="8"/>
+                <!-- Belah Ketupat Hitam Kiri -->
+                <polygon points="250,105 95,250 250,395" fill="#222222"/>
+                <!-- Kotak Putih Kanan -->
+                <polygon points="250,155 355,250 250,345" fill="#ffffff"/>
+                <!-- Arsiran Garis Hitam Kanan -->
+                <g stroke="#111827" stroke-width="6">
+                    <line x1="250" y1="210" x2="320" y2="210"/>
+                    <line x1="250" y1="230" x2="330" y2="230"/>
+                    <line x1="250" y1="250" x2="338" y2="250"/>
+                    <line x1="250" y1="270" x2="330" y2="270"/>
+                    <line x1="250" y1="290" x2="320" y2="290"/>
+                </g>
+            </svg>
+        </div>
+        <div class="text-center">
+            <h2 class="text-sm font-black tracking-widest text-sky-400 uppercase">SMK Banjarasri</h2>
+            <p class="text-[11px] text-slate-400 mt-1">Memuat Aplikasi...</p>
+        </div>
+    </div>
+
     <!-- Kontainer Utama Aplikasi (Mobile-First Card) -->
     <div class="w-full max-w-md bg-slate-900 min-h-[92vh] sm:min-h-[680px] rounded-2xl shadow-2xl border border-slate-800 flex flex-col overflow-hidden">
         
@@ -75,79 +126,32 @@
         <div class="container-all flex flex-col flex-1">
             
             <!-- HEADER & NAVIGASI -->
-            <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 p-3.5 sticky top-0 z-50">
+            <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 p-3.5 sticky top-0 z-40">
                 <div class="flex items-center justify-between mb-3 px-0.5">
                     <div class="flex items-center space-x-2.5">
-                        <!-- Logo Vektor SVG Jurusan TKJ SMK Banjar Asri Cimaung (Tertanam Langsung) -->
-                        <div class="w-11 h-11 bg-white rounded-full p-0.5 flex items-center justify-center shadow-md shadow-sky-500/25 shrink-0">
-                            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Logo Vektor SVG Yayasan Tri Karya Pembangunan Banjar Asri -->
+                        <div class="w-11 h-11 bg-white rounded-full p-0.5 flex items-center justify-center shadow-md shadow-sky-500/25 shrink-0 overflow-hidden">
+                            <svg viewBox="0 0 500 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
-                                    <!-- Path melengkung untuk teks atas -->
-                                    <path id="topArc" d="M 38,100 A 62,62 0 1,1 162,100" />
-                                    <!-- Path melengkung untuk teks bawah -->
-                                    <path id="bottomArc" d="M 32,105 A 68,68 0 0,0 168,105" />
+                                    <path id="topArc" d="M 60,250 A 190,190 0 1,1 440,250" />
+                                    <path id="bottomArc" d="M 50,260 A 200,200 0 0,0 450,260" />
                                 </defs>
-                                
-                                <!-- Gigi Roda (12 Gigi Biru) -->
-                                <g fill="#0277bd" stroke="#111827" stroke-width="2.5" stroke-linejoin="round">
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(0 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(30 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(60 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(90 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(120 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(150 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(180 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(210 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(240 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(270 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(300 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(330 100 100)"/>
-                                </g>
-                                
-                                <!-- Lingkaran Luar Biru -->
-                                <circle cx="100" cy="100" r="78" fill="#0277bd" stroke="#111827" stroke-width="2.5"/>
-                                
-                                <!-- Lingkaran Dalam Kuning -->
-                                <circle cx="100" cy="100" r="68" fill="#fde047" stroke="#111827" stroke-width="2.5"/>
-                                
-                                <!-- Teks Melingkar Atas -->
-                                <text font-family="Arial, sans-serif" font-size="11.2" font-weight="900" fill="#111827" letter-spacing="0.4">
-                                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">
-                                        TEKNIK KOMPUTER DAN JARINGAN
-                                    </textPath>
+                                <polygon points="250,15 485,80 440,330 250,485 15,330 15,80" fill="#0277bd" stroke="#fde047" stroke-width="12" stroke-linejoin="round"/>
+                                <text font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="3">
+                                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">TRI KARYA PEMBANGUNAN</textPath>
                                 </text>
-                                
-                                <!-- Teks Melingkar Bawah -->
-                                <text font-family="Arial, sans-serif" font-size="11.2" font-weight="900" fill="#111827" letter-spacing="0.4">
-                                    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
-                                        SMK BANJAR ASRI CIMAUNG
-                                    </textPath>
+                                <text font-family="Arial, sans-serif" font-size="36" font-weight="900" fill="#fde047" letter-spacing="4">
+                                    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">BANJAR ASRI</textPath>
                                 </text>
-                                
-                                <!-- Gelombang Sinyal di Puncak Menara -->
-                                <path d="M 103,47 A 7,7 0 0,0 112,54" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
-                                <path d="M 100,44 A 11,11 0 0,0 115,57" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
-                                
-                                <!-- Menara Jaringan (Tower) -->
-                                <g stroke="#111827" stroke-width="2" fill="none" stroke-linejoin="round">
-                                    <!-- Kaki Utama Menara -->
-                                    <polyline points="84,122 100,58 116,122"/>
-                                    <line x1="100" y1="58" x2="100" y2="126"/>
-                                    <!-- Palang Horizontal & Silang -->
-                                    <line x1="94" y1="80" x2="106" y2="80"/>
-                                    <line x1="90" y1="98" x2="110" y2="98"/>
-                                    <line x1="85" y1="118" x2="115" y2="118"/>
-                                    <line x1="94" y1="80" x2="110" y2="98"/>
-                                    <line x1="106" y1="80" x2="90" y2="98"/>
-                                    <line x1="90" y1="98" x2="115" y2="118"/>
-                                    <line x1="110" y1="98" x2="85" y2="118"/>
-                                </g>
-                                
-                                <!-- Ikon Monitor Komputer di Bawah Menara -->
-                                <g stroke="#111827" stroke-width="2" fill="#fde047" stroke-linejoin="round">
-                                    <polygon points="89,132 111,130 111,143 89,145"/>
-                                    <line x1="100" y1="144" x2="100" y2="149"/>
-                                    <line x1="93" y1="149" x2="107" y2="149" stroke-width="2.5" stroke-linecap="round"/>
+                                <polygon points="250,105 405,250 250,395 95,250" fill="#fde047" stroke="#0277bd" stroke-width="8"/>
+                                <polygon points="250,105 95,250 250,395" fill="#222222"/>
+                                <polygon points="250,155 355,250 250,345" fill="#ffffff"/>
+                                <g stroke="#111827" stroke-width="6">
+                                    <line x1="250" y1="210" x2="320" y2="210"/>
+                                    <line x1="250" y1="230" x2="330" y2="230"/>
+                                    <line x1="250" y1="250" x2="338" y2="250"/>
+                                    <line x1="250" y1="270" x2="330" y2="270"/>
+                                    <line x1="250" y1="290" x2="320" y2="290"/>
                                 </g>
                             </svg>
                         </div>
