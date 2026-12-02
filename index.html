@@ -78,72 +78,63 @@
             <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 p-3.5 sticky top-0 z-50">
                 <div class="flex items-center justify-between mb-3 px-0.5">
                     <div class="flex items-center space-x-2.5">
-                        <!-- Logo Vektor SVG Diperbaiki agar Teks Lebih Jelas & Rapi -->
-                        <div class="w-11 h-11 bg-white rounded-full p-0.5 flex items-center justify-center shadow-md shadow-sky-500/25 shrink-0">
+                        <!-- Logo Yayasan Tri Karya Pembangunan Banjar Asri (SVG Vektor) -->
+                        <div class="w-11 h-11 bg-white rounded-xl p-0.5 flex items-center justify-center shadow-md shadow-sky-500/25 shrink-0 overflow-hidden">
                             <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Bingkai Perisai Yayasan -->
+                                <path d="M 100,8 L 180,32 L 180,110 C 180,152 145,182 100,192 C 55,182 20,152 20,110 L 20,32 Z" fill="#0284c7" stroke="#84cc16" stroke-width="6" stroke-linejoin="round"/>
+                                <path d="M 100,16 L 172,38 L 172,108 C 172,146 140,174 100,183 C 60,174 28,146 28,108 L 28,38 Z" fill="#0284c7" stroke="#fde047" stroke-width="3" stroke-linejoin="round"/>
+                                
                                 <defs>
-                                    <path id="topArc" d="M 32,100 A 68,68 0 1,1 168,100" />
-                                    <path id="bottomArc" d="M 28,105 A 72,72 0 0,0 172,105" />
+                                    <path id="yksTopArc" d="M 32,92 A 74,74 0 0,1 168,92" />
+                                    <path id="yksBottomArc" d="M 36,155 A 72,72 0 0,0 164,155" />
                                 </defs>
-                                
-                                <!-- Gigi Roda (12 Gigi Biru) -->
-                                <g fill="#0277bd" stroke="#111827" stroke-width="2.5" stroke-linejoin="round">
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(0 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(30 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(60 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(90 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(120 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(150 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(180 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(210 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(240 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(270 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(300 100 100)"/>
-                                    <rect x="86" y="8" width="28" height="24" rx="2" transform="rotate(330 100 100)"/>
-                                </g>
-                                
-                                <!-- Lingkaran Luar Biru -->
-                                <circle cx="100" cy="100" r="78" fill="#0277bd" stroke="#111827" stroke-width="2.5"/>
-                                
-                                <!-- Lingkaran Dalam Kuning -->
-                                <circle cx="100" cy="100" r="71" fill="#fde047" stroke="#111827" stroke-width="2.5"/>
-                                
-                                <!-- Teks Melingkar Atas (Diperbesar & Diberi Spasi) -->
-                                <text font-family="Arial, sans-serif" font-size="12.5" font-weight="900" fill="#111827" letter-spacing="1.2">
-                                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">
-                                        TEKNIK KOMPUTER DAN JARINGAN
+
+                                <!-- Teks Yayasan Atas -->
+                                <text font-family="Arial, sans-serif" font-size="13" font-weight="900" fill="#fde047" letter-spacing="1">
+                                    <textPath href="#yksTopArc" startOffset="50%" text-anchor="middle">
+                                        TRI KARYA PEMBANGUNAN
                                     </textPath>
                                 </text>
-                                
-                                <!-- Teks Melingkar Bawah (Diperbesar & Diberi Spasi) -->
-                                <text font-family="Arial, sans-serif" font-size="12" font-weight="900" fill="#111827" letter-spacing="1.5">
-                                    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
-                                        SMK BANJAR ASRI CIMAUNG
+
+                                <!-- Teks YAYASAN di Samping Kiri -->
+                                <text font-family="Arial, sans-serif" font-size="13" font-weight="900" fill="#fde047" letter-spacing="1.2" transform="rotate(-78 52 125)">
+                                    YAYASAN
+                                </text>
+
+                                <!-- Teks PEMBANGUNAN di Samping Kanan (jika melengkung melingkar otomatis tertampung di atas) -->
+
+                                <!-- Teks BANJAR ASRI di Bawah -->
+                                <text font-family="Arial, sans-serif" font-size="13" font-weight="900" fill="#fde047" letter-spacing="1">
+                                    <textPath href="#yksBottomArc" startOffset="50%" text-anchor="middle">
+                                        BANJAR ASRI
                                     </textPath>
                                 </text>
-                                
-                                <!-- Gelombang Sinyal di Puncak Menara -->
-                                <path d="M 103,45 A 7,7 0 0,0 112,52" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
-                                <path d="M 100,42 A 11,11 0 0,0 115,55" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
-                                
-                                <!-- Menara Jaringan (Tower) -->
-                                <g stroke="#111827" stroke-width="2.2" fill="none" stroke-linejoin="round">
-                                    <polyline points="84,118 100,55 116,118"/>
-                                    <line x1="100" y1="55" x2="100" y2="122"/>
-                                    <line x1="94" y1="78" x2="106" y2="78"/>
-                                    <line x1="90" y1="95" x2="110" y2="95"/>
-                                    <line x1="85" y1="114" x2="115" y2="114"/>
-                                    <line x1="94" y1="78" x2="110" y2="95"/>
-                                    <line x1="106" y1="78" x2="90" y2="95"/>
-                                    <line x1="90" y1="95" x2="115" y2="114"/>
-                                    <line x1="110" y1="95" x2="85" y2="114"/>
-                                </g>
-                                
-                                <!-- Ikon Monitor Komputer di Bawah Menara -->
-                                <g stroke="#111827" stroke-width="2" fill="#fde047" stroke-linejoin="round">
-                                    <polygon points="88,127 112,125 112,138 88,140"/>
-                                    <line x1="100" y1="139" x2="100" y2="144"/>
-                                    <line x1="92" y1="144" x2="108" y2="144" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <!-- Belah Ketupat Tengah -->
+                                <g transform="translate(100,105)">
+                                    <!-- Luar Hitam -->
+                                    <polygon points="0,-48 48,0 0,48 -48,0" fill="#1f2937" stroke="#fde047" stroke-width="3" stroke-linejoin="round"/>
+                                    <!-- Dalam Putih & Arsiran Kanan -->
+                                    <polygon points="0,-40 40,0 0,40 -40,0" fill="#ffffff"/>
+                                    <!-- Potongan Hitam Kiri -->
+                                    <polygon points="-40,0 0,-40 0,40" fill="#1f2937"/>
+                                    <!-- Garis Arsiran Kuning/Hitam di Sisi Kanan Ketupat -->
+                                    <g clip-path="url(#clipRight)">
+                                        <clipPath id="clipRight">
+                                            <polygon points="0,-40 40,0 0,40"/>
+                                        </clipPath>
+                                        <line x1="0" y1="-35" x2="35" y2="0" stroke="#1f2937" stroke-width="3"/>
+                                        <line x1="0" y1="-25" x2="25" y2="0" stroke="#1f2937" stroke-width="3"/>
+                                        <line x1="0" y1="-15" x2="15" y2="0" stroke="#1f2937" stroke-width="3"/>
+                                        <line x1="0" y1="-5" x2="5" y2="0" stroke="#1f2937" stroke-width="3"/>
+                                        <line x1="0" y1="5" x2="5" y2="0" stroke="#1f2937" stroke-width="3"/>
+                                        <line x1="0" y1="15" x2="15" y2="0" stroke="#1f2937" stroke-width="3"/>
+                                        <line x1="0" y1="25" x2="25" y2="0" stroke="#1f2937" stroke-width="3"/>
+                                        <line x1="0" y1="35" x2="35" y2="0" stroke="#1f2937" stroke-width="3"/>
+                                    </g>
+                                    <!-- Huruf K / Simbol Tengah -->
+                                    <polygon points="-12,-20 -2,-20 -2,20 -12,20" fill="#1f2937"/>
                                 </g>
                             </svg>
                         </div>
